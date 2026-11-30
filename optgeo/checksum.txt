@@ -1,1 +1,2 @@
 8a18aa72a7e028a23edc7f37ab81aa7ce774d2cb64a869cdc12b1cc82f4ce9ac  installateuroptgeo_3.03.exe
+64e7e0a247362f90b28f047642397eb96189bd56dae335dd0c6ec49d58932a23  installateuroptgeo_3.04.exe
