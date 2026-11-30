@@ -79,7 +79,8 @@ ForEach ($Key in Get-ChildItem -Recurse $UninstallKeys) {
 	$App = Get-ItemProperty -Path $Key.PSPath
 	If ($App.DisplayName -notmatch $RefName) { Continue }
 
-	$DisplayVersion = ToVersion $App.DisplayVersion
+	#$DisplayVersion = ToVersion $App.DisplayVersion
+	$DisplayVersion = ToVersion([regex]::Match($App.DisplayName, '[\d.]+$').Value)
 	$KeyProduct     = $Key.PSChildName
 	Write-Output "Installed: $($App.DisplayName) / $DisplayVersion / $KeyProduct / $($App.UninstallString)"
 
