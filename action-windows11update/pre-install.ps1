@@ -90,7 +90,7 @@ Function Install-WindowsUpdates {
 		)
 		If ($SearchResult.ResultCode -ne 2) {
 			Write-Host "[ERROR] Windows Update search failed. ResultCode: $($SearchResult.ResultCode)"
-			Return 1
+			Return 21
 		}
 
 		$Updates = New-Object -ComObject Microsoft.Update.UpdateColl
@@ -122,7 +122,7 @@ Function Install-WindowsUpdates {
 
 		If ($DownloadResult.ResultCode -notin 2, 3) {
 			Write-Host "[ERROR] Update download failed. ResultCode: $($DownloadResult.ResultCode)"
-			Return 2
+			Return 22
 		}
 		# Build a collection containing successfully downloaded updates
 		$DownloadedUpdates = New-Object -ComObject Microsoft.Update.UpdateColl
@@ -141,7 +141,7 @@ Function Install-WindowsUpdates {
 
 		If ($DownloadedUpdates.Count -eq 0) {
 			Write-Host '[WARNING] No updates are ready for installation.'
-			Return 2
+			Return 22
 		}
 
 		# Install updates
@@ -176,11 +176,11 @@ Function Install-WindowsUpdates {
 
 		If ($FailedUpdates -gt 0) {
 			Write-Host "[WARNING] $FailedUpdates update(s) failed or completed with errors."
-			Return 3
+			Return 23
 		}
 
 		Write-Host '[SUCCESS] Windows Update installation completed successfully.'
-		Return 0
+		Return 10
 	}
 	Catch {
 		Write-Host "[ERROR] $($_.Exception.Message)"
@@ -192,10 +192,11 @@ Function Install-WindowsUpdates {
 $ReturnCode = Install-WindowsUpdates
 
 # Code  Meaning
-#  0    Installation successful or no updates
-#  1    Search failed
-#  2    Download failed
-#  3    One or more installations failed
+#  0    No updates
+# 10    Installation successful
+# 21    Search failed
+# 22    Download failed
+# 23    One or more installations failed
 # 99    Unexpected error
 
 ########################################################################
