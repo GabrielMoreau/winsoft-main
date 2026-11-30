@@ -1,4 +1,4 @@
-# Windows11Update (Action) - Windows 10 or 11 update
+# Windows11Update (Action) - Force Windows update in batch mode
 
 **Warning:** This package (script) has been tested on a few computers!
 So far, it has worked every time.
@@ -14,8 +14,9 @@ apt install coreutils grep sed gawk file perl make curl zip pev
 
 The script returns several different values as its exit code:
 
-* 0 - Installation successful or no updates
-* 1 - Search failed
-* 2 - Download failed
-* 3 - One or more installations failed
+*  0 - No updates
+* 10 - Installation successful
+* 21 - Search failed
+* 22 - Download failed
+* 23 - One or more installations failed
 * 99 - Unexpected error

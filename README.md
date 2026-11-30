@@ -369,7 +369,7 @@ apt install make curl wget pev msitools p7zip-full libimage-exiftool-perl
  | 009 | [Windows11 Force 25H2 (Action)](action-windows11force25h2/README.md) | Upgrade Windows 11 to 25H2 |  | [🄯](https://en.wikipedia.org/wiki/Free_license "Free/Libre Software") |
  | 010 | [Windows11 Force 26H2 (Action)](action-windows11force26h2/README.md) | Upgrade Windows 11 to 26H2 |  | [🄯](https://en.wikipedia.org/wiki/Free_license "Free/Libre Software") |
  | 011 | [Windows11FullUpgrade (Action)](action-windows11fullupgrade/README.md) | Full Upgrade Windows 10 or 11 to the last version of Windows 11 | [&#127968;](https://www.microsoft.com/software-download/windows11) | [©](https://en.wikipedia.org/wiki/Proprietary_software "Proprietary/Close Software") |
- | 012 | [Windows11Update (Action)](action-windows11update/README.md) | Windows 10 or 11 update |  | [©](https://en.wikipedia.org/wiki/Proprietary_software "Proprietary/Close Software") |
+ | 012 | [Windows11Update (Action)](action-windows11update/README.md) | Force Windows update in batch mode |  | [©](https://en.wikipedia.org/wiki/Proprietary_software "Proprietary/Close Software") |
 
 ### List of 1 obsolete packages
 
