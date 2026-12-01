@@ -18,6 +18,7 @@ EXIT /B
 @ECHO [BEGIN] %date%-%time%
 
 SET "softversion=__VERSION__"
+SET "qexeadmin=__QEXEADMIN__"
 SET "mainexe=%ProgramFiles%\Gwyddion\bin\gwyddion.exe"
 
 
