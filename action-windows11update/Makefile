@@ -4,7 +4,7 @@
 #
 
 SOFT:=Action-Windows11Update
-VERSION:=0.6
+VERSION:=0.7
 REVISION:=1
 
 IT_TEAM:=IT Support
