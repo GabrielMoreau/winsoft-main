@@ -73,7 +73,7 @@ $UninstallKeys = @(
 
 Function Install-WindowsUpdates {
 	[CmdletBinding()]
-	param()
+	Param ()
 
 	$ErrorActionPreference = 'Stop'
 
@@ -181,8 +181,7 @@ Function Install-WindowsUpdates {
 
 		Write-Host '[SUCCESS] Windows Update installation completed successfully.'
 		Return 10
-	}
-	Catch {
+	} Catch {
 		Write-Host "[ERROR] $($_.Exception.Message)"
 		Return 99
 	}
