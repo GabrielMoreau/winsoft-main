@@ -10,10 +10,10 @@ VERSION1:=$(shell basename "$(URL1)" | cut -f 2 -d '-')
 EXE1:=Wireshark-$(VERSION1)-x64.exe
 
 URL2:=http://www.win10pcap.org/download/$(shell curl -s -L --connect-timeout 10 'http://www.win10pcap.org/download/' | sed -e 's/["<>]/\n/g;' | grep -E '^Win10Pcap-v.*msi' | head -1)
-VERSION2:=$(shell echo $(URL2) | sed -e 's/\.msi//; s/-v/-/;' | cut -f 2 -d '-')
+VERSION2:=$(shell basename "$(URL2)" | sed -e 's/\.msi//; s/-v/-/;' | cut -f 2 -d '-')
 EXE2:=Win10Pcap-v$(VERSION2).msi
 
-VERSION:=$(VERSION1).$(shell echo $(VERSION2) | sed -e 's/\.//g;')
+VERSION:=$(VERSION1).$(shell echo "$(VERSION2)" | sed -e 's/\.//g;')
 
 IT_TEAM:=IT Support
 LOGDIR:=%WINDIR%\\Logs
@@ -30,6 +30,7 @@ OCS_SEARCH:=$(SOFT)
 
 check-version:
 	@echo $(VERSION1) | grep -Eq '^[[:digit:]][\.[:digit:]]+[[:digit:]]$$' || (echo 'VERSION1 is undefined' > /dev/stderr ; exit 1)
+	@echo $(VERSION2) | grep -Eq '^[[:digit:]][\.[:digit:]]*$$' || (echo 'VERSION2 is undefined' > /dev/stderr ; exit 1)
 
 check-unrealized: check-version
 	@if grep -q '[[:space:]]$(EXE1)$$' checksum.txt && grep -q '[[:space:]]$(EXE2)$$' checksum.txt; then echo 'Ok'; else echo 'Warning: Updates not performed for $(SOFT) version $(VERSION)'; fi
