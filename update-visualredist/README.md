@@ -37,7 +37,7 @@ wine ~/Sysinternals/sigcheck.exe -a -h .\vcredist_ia64.exe
 
 It's possible to automate
 ```bash
-find tmp/ -name '*.exe' | xargs -r -n 1 wine ~/Sysinternals/sigcheck.exe -a -h | egrep '(Product|Prod version):' | cut -f 2 -d ':'
+find tmp/ -name '*.exe' | xargs -r -n 1 wine ~/Sysinternals/sigcheck.exe -a -h | grep -E '(Product|Prod version):' | cut -f 2 -d ':'
 find tmp/ -name '*.exe' | xargs -r -n 1 peres -v | 2> /dev/null grep '^Product Version:' | awk '{print $3}'
 
 find tmp/ -name '*.exe' | xargs -r  -I {} echo " \

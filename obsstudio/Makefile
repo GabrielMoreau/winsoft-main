@@ -6,7 +6,7 @@
 sinclude ../_common/flag.mk
 
 SOFT:=OBS-Studio
-URL:=$(shell curl $(CURLFLAGS) -s -L 'https://obsproject.com/fr/download' | sed -e 's/>/\n/g;' | sed -e 's/"/\n/g;' | egrep '^https://.*/OBS-Studio-.*-Installer.exe$$')
+URL:=$(shell curl $(CURLFLAGS) -s -L 'https://obsproject.com/fr/download' | sed -e 's/>/\n/g;' | sed -e 's/"/\n/g;' | grep -E '^https://.*/OBS-Studio-.*-Installer.exe$$')
 VERSION:=$(shell basename $(URL) 2> /dev/null | cut -f 3 -d '-')
 REVISION:=1
 

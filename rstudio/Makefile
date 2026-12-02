@@ -9,7 +9,7 @@ URL:=$(shell curl -s -L --connect-timeout 10 'https://docs.posit.co/ide/user/dow
 #URL:=$(shell curl -s -L --connect-timeout 10 'https://www.rstudio.com/wp-content/downloads.json' | grep -A4 '"name".*/RStudio-.*\.exe' | grep '"url"' | cut -f 4 -d '"' | head -1)
 VERSION1:=$(shell basename '$(URL)' 2> /dev/null | cut -f 2- -d'-' | sed -e 's/\.exe$$//;')
 VERSION1_SHORT:=$(shell echo '$(VERSION1)' 2> /dev/null | cut -f 1 -d '-')
-URL2:=https://cloud.r-project.org/bin/windows/base/$(shell curl -s -L --connect-timeout 10 'https://cloud.r-project.org/bin/windows/base/' | sed -e 's/"/\n/g;' | egrep '^R-.*-win.exe')
+URL2:=https://cloud.r-project.org/bin/windows/base/$(shell curl -s -L --connect-timeout 10 'https://cloud.r-project.org/bin/windows/base/' | sed -e 's/"/\n/g;' | grep -E '^R-.*-win.exe')
 VERSION2:=$(shell basename '$(URL2)' 2> /dev/null | cut -f 2 -d'-')
 REVISION:=1
 
