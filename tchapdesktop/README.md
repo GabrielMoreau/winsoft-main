@@ -16,4 +16,5 @@ Example :
 
  | Hive | DisplayName | Publisher | DisplayVersion | KeyProduct | UninstallExe |
  |:---- |:----------- |:--------- |:-------------- |:---------- |:------------ |
- | HKLM | Tchap | gouv | 4.23.1 | `{F11419D5-639F-4628-ADC5-DE4054FCFFCD}` | `MsiExec.exe /X{F11419D5-639F-4628-ADC5-DE4054FCFFCD}` |
+ | HKLM | Tchap | gouv | 4.23.1 | `{A39ADD77-F928-49F0-B7B3-1F71CC049D38}` | MsiExec.exe /X{A39ADD77-F928-49F0-B7B3-1F71CC049D38}` |
+ | HKLM | Tchap | gouv | 4.23.1 | `Tchap`                                  | `"C:\Program Files\Tchap\uninstall.exe"`              |

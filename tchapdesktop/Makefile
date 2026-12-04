@@ -5,12 +5,13 @@
 
 # https://github.com/tchapgouv/tchap-desktop/releases/download/tchap-4.23.1/Tchap-prod_4.23.1_x64_signed.msi
 # https://github.com/tchapgouv/tchap-desktop/releases/download/tchap-4.23.1/Tchap-prod_4.23.1_x64_no_updater_signed.msi
+# https://github.com/tchapgouv/tchap-desktop/releases/download/tchap-4.23.1/Tchap-prod_4.23.1_x64_no_updater_signed.exe
 SOFT:=TchapDesktop
 VERSION:=$(shell curl -s -L --connect-timeout 10 'https://github.com/tchapgouv/tchap-desktop/releases/latest' | sed -e 's/[[:space:]]/\n/g;' | grep 'href="/tchapgouv/tchap-desktop/releases/tag/' | cut -f 6 -d '/' | cut -f 1 -d '"' | cut -f 2 -d '-' | head -1)
 REVISION:=1
-URL:=https://github.com/tchapgouv/tchap-desktop/releases/download/tchap-$(VERSION)/Tchap-prod_$(VERSION)_x64_no_updater_signed.msi
+URL:=https://github.com/tchapgouv/tchap-desktop/releases/download/tchap-$(VERSION)/Tchap-prod_$(VERSION)_x64_no_updater_signed.exe
 
-EXE:=Tchap-prod_$(VERSION)_x64_no_updater_signed.msi
+EXE:=Tchap-prod_$(VERSION)_x64_no_updater_signed.exe
 REG_SEARCH:=^Tchap
 
 IT_TEAM:=IT Support
@@ -62,8 +63,10 @@ tmp/$(EXE):
 
 check-exe: tmp/$(EXE)
 	@(cd tmp ; \
-		file $(EXE) | grep -q "Composite Document File V2 Document" || { echo "Error: bad format for binary $(EXE)" 1>&2 ; exit 12; } ; \
-		# which peres >/dev/null && { peres -v $(EXE) 2> /dev/null | grep -q "^Product Version:[[:space:]]*$(VERSION)" || { echo "Error: bad version for binary $(EXE)" 1>&2 ; exit 12; } ; } ;\
+		file $(EXE) | grep -q 'PE32 executable' || { echo "Error: bad format for binary $(EXE)" 1>&2 ; exit 12; } ; \
+		which peres >/dev/null && { peres -v $(EXE) 2> /dev/null | grep -q "^Product Version:[[:space:]]*$(VERSION)" || { echo "Error: bad version for binary $(EXE)" 1>&2 ; exit 12; } ; } ;\
+		#file $(EXE) | grep -q "Composite Document File V2 Document" || { echo "Error: bad format for binary $(EXE)" 1>&2 ; exit 12; } ; \
+		#which peres >/dev/null && { peres -v $(EXE) 2> /dev/null | grep -q "^Product Version:[[:space:]]*$(VERSION)" || { echo "Error: bad version for binary $(EXE)" 1>&2 ; exit 12; } ; } ;\
 		)
 
 tmp/install.bat: install.bat Makefile tmp/$(EXE)
