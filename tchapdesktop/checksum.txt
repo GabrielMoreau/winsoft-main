@@ -1,1 +1,2 @@
 49b38ac431c6bd0d4a9ce3aa0bbf825eec949bd99ef642c8807731582a7c2551  Tchap-prod_4.23.1_x64_signed.msi
+e910f09e89de034fba91a4a1c09f61c153a99cecca9ee656a67c98dfa6e41695  Tchap-prod_4.23.1_x64_no_updater_signed.exe
