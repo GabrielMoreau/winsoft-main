@@ -10,7 +10,7 @@ REVISION:=1
 URL:=https://github.com/tchapgouv/tchap-desktop/releases/download/tchap-$(VERSION)/Tchap-prod_$(VERSION)_x64_signed.msi
 
 EXE:=Tchap-prod_$(VERSION)_x64_signed.msi
-REG_SEARCH:=Tchap
+REG_SEARCH:=^Tchap
 
 IT_TEAM:=IT Support
 LOGDIR:=%WINDIR%\\Logs
