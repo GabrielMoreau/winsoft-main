@@ -43,7 +43,7 @@ TASKKILL /T /F /IM %process% || VER >NUL
 
 
 @ECHO [INFO] Silent install %softname%
-ScriptRunner.exe -appvscript MsiExec.exe /i "Tchap-prod_%softversion%_x64_signed.msi" ALLUSERS=1 /qn /norestart /L*v "%logdir%\%softname%-MSI.log" -appvscriptrunnerparameters -wait -timeout=300
+ScriptRunner.exe -appvscript MsiExec.exe /i "Tchap-prod_%softversion%_x64_no_updater_signed.msi" ALLUSERS=1 /qn /norestart /L*v "%logdir%\%softname%-MSI.log" -appvscriptrunnerparameters -wait -timeout=300
 IF "%RETURNCODE%"=="0" SET "RETURNCODE=%ERRORLEVEL%"
 
 

@@ -4,12 +4,13 @@
 #
 
 # https://github.com/tchapgouv/tchap-desktop/releases/download/tchap-4.23.1/Tchap-prod_4.23.1_x64_signed.msi
+# https://github.com/tchapgouv/tchap-desktop/releases/download/tchap-4.23.1/Tchap-prod_4.23.1_x64_no_updater_signed.msi
 SOFT:=TchapDesktop
 VERSION:=$(shell curl -s -L --connect-timeout 10 'https://github.com/tchapgouv/tchap-desktop/releases/latest' | sed -e 's/[[:space:]]/\n/g;' | grep 'href="/tchapgouv/tchap-desktop/releases/tag/' | cut -f 6 -d '/' | cut -f 1 -d '"' | cut -f 2 -d '-' | head -1)
 REVISION:=1
-URL:=https://github.com/tchapgouv/tchap-desktop/releases/download/tchap-$(VERSION)/Tchap-prod_$(VERSION)_x64_signed.msi
+URL:=https://github.com/tchapgouv/tchap-desktop/releases/download/tchap-$(VERSION)/Tchap-prod_$(VERSION)_x64_no_updater_signed.msi
 
-EXE:=Tchap-prod_$(VERSION)_x64_signed.msi
+EXE:=Tchap-prod_$(VERSION)_x64_no_updater_signed.msi
 REG_SEARCH:=^Tchap
 
 IT_TEAM:=IT Support
