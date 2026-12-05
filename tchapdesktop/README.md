@@ -1,4 +1,4 @@
-# TchapDesktop - French instant messaging service
+# Tchap Desktop - French instant messaging service
 
 Tchap is an instant messaging service specifically designed for french public sector employees.
 This secure, sovereign tool is operated by the government and guarantees the complete confidentiality of professional communications.
