@@ -1,10 +1,10 @@
 
 REM
-REM   Signal-Desktop
+REM   SignalDesktop
 REM
 
 REM Name
-SET "softname=Signal-Desktop"
+SET "softname=SignalDesktop"
 
 SET "logdir=__LOGDIR__"
 IF NOT EXIST "%logdir%" (
