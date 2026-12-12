@@ -53,7 +53,8 @@ IF "%qexeadmin%"=="false" (
 @ECHO [INFO] Execute pre-install script
 %pwrsh% -File ".\pre-install.ps1" 1> "%logdir%\%softname%-PS1.log" 2>&1
 IF "%ERRORLEVEL%"=="147" (
-  GOTO UPDATE
+  GOTO REINSTALL
+  REM GOTO UPDATE
 ) ELSE (
   IF "%ERRORLEVEL%"=="146" (
     VER >NUL

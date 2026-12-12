@@ -106,7 +106,7 @@ tmp/uninstall.bat: uninstall.bat Makefile
 %.zip: Makefile tmp/install.bat pre-install.ps1 post-install.ps1 tmp/winsoft-config.ini tmp/$(EXE) tmp/$(EXE2)
 	@rm -f $@
 	@zip -Xr ./$@ pre-install.ps1 post-install.ps1
-	@(cd tmp; zip -Xr ../$@ install.bat winsoft-config.ini $(EXE) $(EXE2))
+	@(cd tmp; zip -Xr ../$@ install.bat winsoft-config.ini $(EXE))
 	@chmod ugo+rw $@
 
 Uninstall-$(SOFT)_$(VERSION)-$(REVISION)_x64.zip: Makefile pre-remove.ps1 tmp/uninstall.bat
