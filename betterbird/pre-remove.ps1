@@ -86,7 +86,7 @@ ForEach ($Key in Get-ChildItem -Recurse $UninstallKeys) {
 	} Else {
 		$UninstallSplit = ($App.UninstallString -Split "exe")[0] -Replace '"', ''
 		$Exe = $UninstallSplit + 'exe'
-		$Args = '-ms'
+		$Args = '/S'
 		Write-Output "Remove EXE: $($App.DisplayName) / $DisplayVersion / $($App.UninstallString) / $Exe $Args"
 	}
 

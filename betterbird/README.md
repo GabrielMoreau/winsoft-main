@@ -11,6 +11,8 @@ It includes bug fixes specific to Betterbird, as well as fixes that Thunderbird 
 * Silent install : https://community.chocolatey.org/packages/betterbird,
   https://www.manageengine.com/products/desktop-central/software-installation/silent_install_Betterbird-(128.11.1).html
 
+* Silent uninstall : `"C:\Program Files\Betterbird\uninstall\helper.exe" /S`
+
 
 ## Register Key
 
