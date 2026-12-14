@@ -1,0 +1,1 @@
+7fd2d85c59ecdd5a1449dff90fad04b4ecbd7c9a9289f9797c1a043b50ebeea7  betterbird_153.9.0_fr.win64.installer.exe
