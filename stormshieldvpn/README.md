@@ -18,6 +18,7 @@ executable `SSLVPNClient.exe`. It registers a Windows service
 The MSI adds an autostart value in `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`
 (`"SSLVPNClient.exe" -minimized`); the post-install script removes it for all users.
 
+
 ## Register Key
 
 Example :

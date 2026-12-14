@@ -3,7 +3,7 @@ REM   Stormshield SSL VPN Client
 REM
 
 REM Name
-SET "softname=Stormshield SSL VPN Client"
+SET "softname=StormshieldVPN"
 
 SET "logdir=__LOGDIR__"
 IF NOT EXIST "%logdir%" (
