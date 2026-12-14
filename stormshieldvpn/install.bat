@@ -20,6 +20,7 @@ SET "softversion=__VERSION__"
 SET "process=SSLVPNClient.exe"
 SET "qexeadmin=__QEXEADMIN__"
 SET "mainexe=%ProgramFiles(x86)%\Stormshield\SSL VPN Client\SSLVPNClient.exe"
+SET "mainexe=%mainexe%;%ProgramFiles%\Stormshield\SSL VPN Client\SSLVPNClient.exe"
 
 
 @ECHO [INFO] Kill running process
