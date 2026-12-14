@@ -71,30 +71,31 @@ Write-Output "Config:`n * Version: $RefVersion`n * RegexSearch: $RefName"
 ########################################################################
 # Put your specific code here
 
-# Remove old Stormshield SSL VPN Client
+# Remove all version
 ForEach ($Key in Get-ChildItem -Recurse $UninstallKeys) {
 	$App = Get-ItemProperty -Path $Key.PSPath
 	If ($App.DisplayName -notmatch $RefName) { Continue }
 
 	$DisplayVersion = ToVersion $App.DisplayVersion
 	$KeyProduct     = $Key.PSChildName
-	$UninstallString = $App.UninstallString
-	If ($UninstallString -match 'MsiExec.exe') {
+
+	If ($($App.UninstallString) -match 'MsiExec.exe') {
 		$Exe = 'MsiExec.exe'
-		$UninstallSplit = $UninstallString -Split "/I"
-		$Args = '/x "' + $UninstallSplit[1].Trim() + '" /qn /norestart'
+		$Args = '/x "' + $KeyProduct + '" /qn /norestart'
+		Write-Output "Remove MSI: $($App.DisplayName) / $DisplayVersion / $KeyProduct / $Exe $Args"
 	} Else {
-		$UninstallSplit = ($UninstallString -Split "exe")[0] -Replace '"', ''
+		$UninstallSplit = ($App.UninstallString -Split "exe")[0] -Replace '"', ''
 		$Exe = $UninstallSplit + 'exe'
 		$Args = '/S'
 		If (!(Test-Path -Path "$Exe")) {
 			Write-Output "Error: executable not exists $Exe"
 			Continue
+		} Else {
+			Write-Output "Remove EXE: $($App.DisplayName) / $DisplayVersion / $($App.UninstallString) / $Exe $Args"
 		}
 	}
-	Write-Output "Remove: $($App.DisplayName) / $DisplayVersion / $KeyProduct / $Exe $Args"
 
-	Run-Exec -FilePath "$Exe" -ArgumentList "$Args" -Name "$RefName"
+	Run-Exec -FilePath "$Exe" -ArgumentList "$Args" -Name "$($App.DisplayName)"
 }
 
 ########################################################################

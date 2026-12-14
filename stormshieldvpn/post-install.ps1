@@ -71,6 +71,8 @@ Write-Output "Config:`n * Version: $RefVersion`n * RegexSearch: $RefName"
 ########################################################################
 # Put your specific code here
 
+$SoftName = $Config.Name
+
 $RefUninstallString = ''
 
 # Clean old duplicate key with Stormshield SSL VPN Client in the name (same uninstall string)
@@ -115,10 +117,10 @@ ForEach ($Key in Get-ChildItem -Recurse $UninstallKeys) {
 	$SoftInstalled = $True
 	}
 If ($SoftInstalled -eq $False) {
-	$Exe = "Stormshield-SSL-VPN-Client-$($Config.Version)-fr-FR.msi"
-	$Args = "/quiet /norestart"
-	Write-Output "Install Exe: $Exe $Args"
-	Run-Exec -FilePath "MsiExec.exe" -ArgumentList "/i `"$Exe`" $Args" -Name "$RefName"
+	$Exe = 'MsiExec.exe'
+	$Args = '/i "' + "Stormshield-SSL-VPN-Client-$($Config.Version)-fr-FR.msi" + '" /quiet /norestart'
+	Write-Output "Install EXE: $Exe $Args"
+	Run-Exec -FilePath "$Exe" -ArgumentList "$Args" -Name "$SoftName"
 }
 
 # Remove autostart for all users (added by the MSI: HKCU\...\Run "Stormshield SSL VPN Client")
@@ -126,8 +128,8 @@ $RunPath = 'Software\Microsoft\Windows\CurrentVersion\Run'
 ForEach ($User in Get-ChildItem 'Registry::HKEY_USERS' -ErrorAction SilentlyContinue) {
 	$Key = "Registry::$($User.Name)\$RunPath"
 	If (Test-Path "$Key") {
-		Remove-ItemProperty -Path "$Key" -Name "$RefName" -ErrorAction SilentlyContinue
-		Write-Output "Remove autostart: $Key\$RefName"
+		Remove-ItemProperty -Path "$Key" -Name "$SoftName" -ErrorAction SilentlyContinue
+		Write-Output "Remove Autostart: $Key\$SoftName"
 	}
 }
 
