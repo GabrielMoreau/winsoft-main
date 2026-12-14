@@ -60,6 +60,14 @@ ScriptRunner.exe -appvscript betterbird_%softversion%_fr.win64.installer.exe -ms
 IF "%RETURNCODE%"=="0" SET "RETURNCODE=%ERRORLEVEL%"
 
 
+REM voir https://github.com/mozilla/policy-templates/blob/master/README.md
+@ECHO [INFO] Push policies
+IF EXIST "%ProgramFiles%\Betterbird" (
+  IF NOT EXIST "%ProgramFiles%\Betterbird\distribution" MKDIR "%ProgramFiles%\Betterbird\distribution"
+  IF EXIST "%ProgramFiles%\Betterbird\distribution" COPY /y policies.json "%ProgramFiles%\Betterbird\distribution\policies.json" > NUL
+)
+
+
 :POSTINSTALL
 @ECHO [INFO] Execute post-install script
 IF EXIST ".\pre-install.ps1" (
