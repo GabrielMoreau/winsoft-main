@@ -25,4 +25,4 @@ Example :
 
  | Hive | DisplayName | Publisher | DisplayVersion | KeyProduct | UninstallExe |
  |:---- |:----------- |:--------- |:-------------- |:---------- |:------------ |
- | HKLM | Stormshield SSL VPN Client | Stormshield | 5.1.3 | `{4893060F-234D-4C7F-8386-8502C5E18CE1}` | `MsiExec.exe /I{4893060F-234D-4C7F-8386-8502C5E18CE1}` |
+ | HKLM | Stormshield SSL VPN Client | Stormshield | 5.1.3 | `{4893060F-234D-4C7F-8386-8502C5E18CE1}` | `MsiExec.exe /X{4893060F-234D-4C7F-8386-8502C5E18CE1}` |
