@@ -79,7 +79,7 @@ ForEach ($Key in Get-ChildItem -Recurse $UninstallKeys) {
 	$DisplayVersion = ToVersion $App.DisplayVersion
 	$KeyProduct     = $Key.PSChildName
 
-	$UninstallSplit = $App.UninstallString -Split "/I"
+	$UninstallSplit = $App.UninstallString -Split "\s+/[IX]"
 	$Exe = 'MsiExec.exe'
 	$Args = '/x "' + $UninstallSplit[1].Trim() + '" /qn'
 	Write-Output "Remove MSI: $($App.DisplayName) / $DisplayVersion / $KeyProduct / $Exe $Args"

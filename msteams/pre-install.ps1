@@ -77,7 +77,7 @@ ForEach ($Key in Get-ChildItem -Recurse $UninstallKeys) {
 	If ($App.DisplayName -match 'Teams Machine-Wide Installer') {
 		$DisplayVersion = ToVersion $App.DisplayVersion
 		$KeyProduct     = $Key.PSChildName
-		$UninstallSplit = $App.UninstallString -Split "/I"
+		$UninstallSplit = $App.UninstallString -Split "\s+/[IX]"
 		$Exe = 'MsiExec.exe'
 		$Args = '/x "' + $UninstallSplit[1].Trim() + '" /qn /norestart'
 		Write-Output "Info1: $DisplayName / $DisplayVersion / $KeyProduct/ $Args"
@@ -94,7 +94,7 @@ ForEach ($Key in Get-ChildItem -Recurse $UninstallKeys) {
 	If ($App.DisplayName -match 'Microsoft Teams Meeting Add-in for Microsoft Office') {
 		$DisplayVersion = ToVersion $App.DisplayVersion
 		$KeyProduct     = $Key.PSChildName
-		$UninstallSplit = $App.UninstallString -Split "/I"
+		$UninstallSplit = $App.UninstallString -Split "\s+/[IX]"
 		$Exe = 'MsiExec.exe'
 		$Args = '/x "' + $UninstallSplit[1].Trim() + '" /quiet InstallerVersion=v3 /l "$LogDir\MSTeams-PreInstall-MSI.log"'
 		Write-Output "Info2: $DisplayName / $DisplayVersion / $KeyProduct/ $Args"

@@ -81,7 +81,7 @@ ForEach ($Key in Get-ChildItem -Recurse $UninstallKeys) {
 	$UninstallString = $App.UninstallString
 	If ($UninstallString -match 'MsiExec.exe') {
 		$Exe = 'MsiExec.exe'
-		$UninstallSplit = $UninstallString -Split "/I"
+		$UninstallSplit = $UninstallString -Split "\s+/[IX]"
 		$Args = '/x "' + $UninstallSplit[1].Trim() + '" /qn /norestart'
 	} Else {
 		$UninstallSplit = ($UninstallString -Split "exe")[0] -Replace '"', ''
