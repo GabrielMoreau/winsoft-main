@@ -20,3 +20,4 @@ Example :
  | Hive | DisplayName | Publisher | DisplayVersion | KeyProduct | UninstallExe |
  |:---- |:----------- |:--------- |:-------------- |:---------- |:------------ |
  | HKLM | CloudCompare 2.13.2 (07-06-2024) | Daniel Girardeau-Montaut | 2.13.2 (07-06-2024) | `{4DE0A2C8-03F9-4B3F-BAFC-1D5F2141464B}_is1` | `"C:\Program Files\CloudCompare\unins000.exe"` |
+ | HKLM | CloudCompare 2.14.0 (12-13-2026) | Daniel Girardeau-Montaut | 2.14.0 (12-13-2026) | `{4DE0A2C8-03F9-4B3F-BAFC-1D5F2141464B}_is1` | `"C:\Program Files\CloudCompare\unins001.exe"` |
