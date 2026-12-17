@@ -7,3 +7,4 @@ ffd922b8afbcaf62079131d663e3eefb63ef173ad6cee6877b9d4945db43a7cf  openvpn-connec
 239ea016de7bd6bbcbb06727c9b0df5929f26d566ec53c09991c32d59ebadfc8  openvpn-connect-3.7.3.4351_signed.msi
 cc741664d07fd4eedc98103edb86b791d290640a969c288c3d1cb2d0b6de98ce  openvpn-connect-3.8.0.4528_signed.msi
 31347812dd37dbbb69bc47de842eb179827266e9dfb45e7f6ce10c5d71a5bad6  openvpn-connect-3.9.0.5008_signed.msi
+5b07b6dfe19f4f620abbc790f202eee6abb4fdf6a60a009c04bc640d83612a8c  openvpn-connect-3.9.1.5153_signed.msi
