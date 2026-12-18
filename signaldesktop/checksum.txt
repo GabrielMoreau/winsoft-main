@@ -157,3 +157,4 @@ d4cdb595a91ee9acfc2de13cb82ed2d55cf9608bad20322fc447a909b3bd7f84  signal-desktop
 c6a0f465837bb0d462ba4ca05ee6d45ccfa49acd1236ebcfd6f97103aca04862  signal-desktop-win-x64-8.37.0.exe
 d622976a41677005796d2ab97ed0c8fab66d10c6de4288337df6238bc409511a  signal-desktop-win-x64-8.37.0.exe
 8582fffd16a2d1a19025ed3ea171f2ed767245afdf9a79c44757ebb5d9ff694a  signal-desktop-win-x64-8.38.0.exe
+00775d497ad22fc982c988d9215cf5356b7a3a77ac1474aeec834c6d2074d813  signal-desktop-win-x64-8.39.1.exe
