@@ -1,7 +1,10 @@
 # PDF Arranger - Merge, split, rotate, and crop PDF documents
 
 PDF Arranger is a free and open-source lightweight, professional-grade tool to merge, split, rotate, and crop PDF documents.
-No cloud uploads, no subscriptions—just pure desktop privacy. 
+No cloud uploads, no subscriptions—just pure desktop privacy.
+
+PDF Arranger is a fork of Konstantinos Poulios’s PDF Shuffler.
+It’s a humble attempt to make the project a bit more active.
 
 * Website : https://pdfarranger.net/
 
