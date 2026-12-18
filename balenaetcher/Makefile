@@ -7,9 +7,11 @@ SOFT:=BalenaEtcher
 USERAGENT:=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:122.0) Gecko/20100101 Firefox/122.0
 VERSION:=$(shell curl -s -L --connect-timeout 10 'https://github.com/balena-io/etcher/releases/latest' --user-agent "$(USERAGENT)" | sed 's/</\n/g;' | grep '^meta property.*og:title' | cut -f 4 -d ' ' | sed -e 's/^v//;')
 REVISION:=1
-URL:=https://github.com/balena-io/etcher/releases/download/v$(VERSION)/balenaEtcher-win32-x64-$(VERSION).zip
+# https://github.com/balena-io/etcher/releases/download/v2.1.10/balenaEtcher-win32-x64-2.1.10.zip
+# https://github.com/balena-io/etcher/releases/download/v2.1.12/Etcher-win32-x64-2.1.12.zip
+URL:=https://github.com/balena-io/etcher/releases/download/v$(VERSION)/Etcher-win32-x64-$(VERSION).zip
 
-EXE:=balenaEtcher-win32-x64-$(VERSION).zip
+EXE:=Etcher-win32-x64-$(VERSION).zip
 REG_SEARCH:=balenaEtcher
 
 IT_TEAM:=IT Support
@@ -60,18 +62,18 @@ tmp/$(EXE):
 		grep -q "^$$(shasum -a 256 $(EXE))$$" ../checksum.txt || echo "Error: bad checksum for binary $(EXE)" ; \
 		)
 
-tmp/BalenaEtcher/balenaEtcher.exe: tmp/$(EXE)
+tmp/BalenaEtcher/Etcher.exe: tmp/$(EXE)
 	@rm -rf tmp/BalenaEtcher 2>/dev/null
 	@mkdir -p tmp/BalenaEtcher
 	@file "tmp/$(EXE)" | grep -q 'Zip archive data' || { echo "Error: bad format for binary $(EXE)" 1>&2 ; exit 12; }
 	@unzip -q "tmp/$(EXE)" -d tmp/BalenaEtcher || echo "Warning: strange thing in $(EXE)"
-	@touch "tmp/BalenaEtcher/balenaEtcher.exe"
+	@touch "tmp/BalenaEtcher/Etcher.exe"
 
-check-exe: tmp/BalenaEtcher/balenaEtcher.exe
+check-exe: tmp/BalenaEtcher/Etcher.exe
 	@(cd tmp; \
 		file $(EXE) | grep -q "Zip archive data" || { echo "Error: bad format for binary $(EXE)" 1>&2 ; exit 12; }; \
-		file 'BalenaEtcher/balenaEtcher.exe' | grep -q "PE32+ executable" || { echo "Error: bad format for binary BalenaEtcher/balenaEtcher.exe" 1>&2 ; exit 12; }; \
-		which peres >/dev/null && { peres -v 'BalenaEtcher/balenaEtcher.exe' 2> /dev/null | grep -q "^Product Version:[[:space:]]*$(VERSION)" || { echo "Error: bad version for binary BalenaEtcher/balenaEtcher.exe" 1>&2 ; exit 12; } ; } ;\
+		file 'BalenaEtcher/Etcher.exe' | grep -q "PE32+ executable" || { echo "Error: bad format for binary BalenaEtcher/Etcher.exe" 1>&2 ; exit 12; }; \
+		which peres >/dev/null && { peres -v 'BalenaEtcher/Etcher.exe' 2> /dev/null | grep -q "^Product Version:[[:space:]]*$(VERSION)" || { echo "Error: bad version for binary BalenaEtcher/Etcher.exe" 1>&2 ; exit 12; } ; } ;\
 		)
 
 tmp/install.bat: install.bat Makefile tmp/$(EXE)
@@ -82,7 +84,7 @@ tmp/winsoft-config.ini: winsoft-config.ini Makefile tmp/$(EXE)
 	@mkdir -p tmp
 	@sed -e 's/__VERSION__/$(VERSION)/; s/__REG_SEARCH__/$(REG_SEARCH)/;' $< > $@
 
-%.zip: Makefile tmp/install.bat pre-install.ps1 post-install.ps1 tmp/winsoft-config.ini tmp/$(EXE) uninstall.bat tmp/BalenaEtcher/balenaEtcher.exe
+%.zip: Makefile tmp/install.bat pre-install.ps1 post-install.ps1 tmp/winsoft-config.ini tmp/$(EXE) uninstall.bat tmp/BalenaEtcher/Etcher.exe
 	@rm -f $@
 	@zip -Xr $@ uninstall.bat pre-install.ps1 post-install.ps1
 	@(cd tmp; zip --quiet -r ../$@ install.bat winsoft-config.ini BalenaEtcher)

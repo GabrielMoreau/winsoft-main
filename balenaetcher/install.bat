@@ -20,7 +20,7 @@ EXIT /B
 SET "softversion=__VERSION__"
 SET "regkey=balena-etcher"
 SET "shortcut=%ALLUSERSPROFILE%\Microsoft\Windows\Start Menu\Programs\%softname%.lnk"
-SET "process=balenaEtcher.exe"
+SET "process=Etcher.exe"
 
 
 @ECHO [INFO] Search PowerShell
@@ -59,7 +59,7 @@ IF "%RETURNCODE%"=="0" SET "RETURNCODE=%ERRORLEVEL%"
 
 @ECHO [INFO] Create shortcut
 IF EXIST "%ALLUSERSPROFILE%\Microsoft\Windows\Start Menu\Programs" (
-  %pwrsh% -Command "$WS = New-Object -ComObject WScript.Shell; $SC = $WS.CreateShortcut('%shortcut%'); $SC.TargetPath = '%ProgramFiles%\%regkey%\balenaEtcher.exe'; $SC.Save();" -NonInteractive -NoProfile
+  %pwrsh% -Command "$WS = New-Object -ComObject WScript.Shell; $SC = $WS.CreateShortcut('%shortcut%'); $SC.TargetPath = '%ProgramFiles%\%regkey%\Etcher.exe'; $SC.Save();" -NonInteractive -NoProfile
 )
 
 
@@ -73,7 +73,7 @@ IF EXIST "%ALLUSERSPROFILE%\Microsoft\Windows\Start Menu\Programs" (
 >> tmp_install.reg ECHO "UninstallString"="%SystemDrive%\\Program Files\\balena-etcher\\uninstall.bat"
 >> tmp_install.reg ECHO "InstallLocation"="%SystemDrive%\\Program Files\\balena-etcher"
 >> tmp_install.reg ECHO "InstallFolder"="%SystemDrive%\\Program Files\\balena-etcher"
->> tmp_install.reg ECHO "DisplayIcon"="%SystemDrive%\\Program Files\\balena-etcher\\balenaEtcher.exe,0"
+>> tmp_install.reg ECHO "DisplayIcon"="%SystemDrive%\\Program Files\\balena-etcher\\Etcher.exe,0"
 >> tmp_install.reg ECHO "URLInfoAbout"="https://etcher.balena.io/"
 >> tmp_install.reg ECHO "Publisher"="Balena Ltd."
 >> tmp_install.reg ECHO.
